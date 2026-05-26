@@ -151,187 +151,195 @@ class _SavedScreenState extends State<SavedScreen> {
               ),
             ),
             Expanded(
-              child: items.isEmpty
-                  ? const Center(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 28),
-                        child: Text(
-                          'No saved items yet.\nSave phrases and translations to find them here.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: ZubiaColors.textMuted,
-                            fontSize: 16,
-                            height: 1.5,
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 300),
+                child: items.isEmpty
+                    ? const Center(
+                        key: ValueKey('empty_state'),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 28),
+                          child: Text(
+                            'No saved items yet.\nSave phrases and translations to find them here.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: ZubiaColors.textMuted,
+                              fontSize: 16,
+                              height: 1.5,
+                            ),
                           ),
                         ),
-                      ),
-                    )
-                  : ListView(
-                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-                      children: [
-                        if (_showSwipeHint)
-                          Container(
-                            margin: const EdgeInsets.only(bottom: 10),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 10,
-                            ),
-                            decoration: BoxDecoration(
-                              color: ZubiaColors.magenta.withValues(
-                                alpha: 0.12,
+                      )
+                    : ListView(
+                        key: const ValueKey('list_state'),
+                        padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+                        children: [
+                          if (_showSwipeHint)
+                            Container(
+                              margin: const EdgeInsets.only(bottom: 10),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 10,
                               ),
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
+                              decoration: BoxDecoration(
                                 color: ZubiaColors.magenta.withValues(
-                                  alpha: 0.4,
+                                  alpha: 0.12,
                                 ),
-                              ),
-                            ),
-                            child: Row(
-                              children: [
-                                const Icon(
-                                  Icons.swipe_left,
-                                  size: 18,
-                                  color: ZubiaColors.magenta,
-                                ),
-                                const SizedBox(width: 8),
-                                const Expanded(
-                                  child: Text(
-                                    'Tip: Swipe a card left to delete quickly',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: ZubiaColors.textSecondary,
-                                    ),
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: ZubiaColors.magenta.withValues(
+                                    alpha: 0.4,
                                   ),
                                 ),
-                                IconButton(
-                                  icon: const Icon(Icons.close, size: 18),
-                                  color: ZubiaColors.textMuted,
-                                  tooltip: 'Dismiss hint',
-                                  onPressed: () {
-                                    setState(() => _showSwipeHint = false);
-                                  },
-                                ),
-                              ],
-                            ),
-                          ),
-                        ...List.generate(items.length, (index) {
-                          final p = items[index];
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: Dismissible(
-                              key: ValueKey(
-                                '${p.createdAt}|${p.originalText}|${p.toLanguage}',
                               ),
-                              direction: DismissDirection.endToStart,
-                              background: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: ZubiaColors.danger.withValues(
-                                    alpha: 0.85,
+                              child: Row(
+                                children: [
+                                  const Icon(
+                                    Icons.swipe_left,
+                                    size: 18,
+                                    color: ZubiaColors.magenta,
                                   ),
-                                  borderRadius: BorderRadius.circular(14),
-                                ),
-                                alignment: Alignment.centerRight,
-                                child: const Icon(
-                                  Icons.delete_outline,
-                                  color: Colors.white,
-                                  size: 22,
-                                ),
-                              ),
-                              onDismissed: (_) =>
-                                  _removePhrase(p, atIndex: index),
-                              child: Container(
-                                padding: const EdgeInsets.all(14),
-                                decoration: BoxDecoration(
-                                  color: ZubiaColors.surfaceCard,
-                                  borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(
-                                    color: Colors.white.withValues(alpha: 0.06),
-                                  ),
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Text(
-                                          '${state.getFlagEmoji(p.fromLanguage)} ${p.fromLanguage.toUpperCase()}',
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 12,
-                                            color: ZubiaColors.textSecondary,
-                                          ),
-                                        ),
-                                        const Padding(
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: 6,
-                                          ),
-                                          child: Icon(
-                                            Icons.arrow_forward,
-                                            size: 14,
-                                            color: ZubiaColors.textMuted,
-                                          ),
-                                        ),
-                                        Text(
-                                          '${state.getFlagEmoji(p.toLanguage)} ${p.toLanguage.toUpperCase()}',
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 12,
-                                            color: ZubiaColors.textSecondary,
-                                          ),
-                                        ),
-                                        const Spacer(),
-                                        Text(
-                                          _createdLabel(p.createdAt),
-                                          style: const TextStyle(
-                                            color: ZubiaColors.textMuted,
-                                            fontSize: 11,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      '"${p.originalText}"',
-                                      style: const TextStyle(
-                                        height: 1.35,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      '"${p.translatedText}"',
+                                  const SizedBox(width: 8),
+                                  const Expanded(
+                                    child: Text(
+                                      'Tip: Swipe a card left to delete quickly',
                                       style: TextStyle(
-                                        height: 1.35,
-                                        color: ZubiaColors.magenta.withValues(
-                                          alpha: 0.85,
-                                        ),
-                                        fontStyle: FontStyle.italic,
+                                        fontSize: 12,
+                                        color: ZubiaColors.textSecondary,
                                       ),
                                     ),
-                                    Align(
-                                      alignment: Alignment.centerRight,
-                                      child: IconButton(
-                                        onPressed: () =>
-                                            _removePhrase(p, atIndex: index),
-                                        icon: const Icon(
-                                          Icons.delete_outline,
-                                          color: ZubiaColors.textMuted,
-                                        ),
-                                        tooltip: 'Remove saved phrase',
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                  ),
+                                  IconButton(
+                                    icon: const Icon(Icons.close, size: 18),
+                                    color: ZubiaColors.textMuted,
+                                    tooltip: 'Dismiss hint',
+                                    onPressed: () {
+                                      setState(() => _showSwipeHint = false);
+                                    },
+                                  ),
+                                ],
                               ),
                             ),
-                          );
-                        }),
-                      ],
-                    ),
+                          ...List.generate(items.length, (index) {
+                            final p = items[index];
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: Dismissible(
+                                key: ValueKey(
+                                  '${p.createdAt}|${p.originalText}|${p.toLanguage}',
+                                ),
+                                direction: DismissDirection.endToStart,
+                                background: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: ZubiaColors.danger.withValues(
+                                      alpha: 0.85,
+                                    ),
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                  alignment: Alignment.centerRight,
+                                  child: const Icon(
+                                    Icons.delete_outline,
+                                    color: Colors.white,
+                                    size: 22,
+                                  ),
+                                ),
+                                onDismissed: (_) =>
+                                    _removePhrase(p, atIndex: index),
+                                child: Container(
+                                  padding: const EdgeInsets.all(14),
+                                  decoration: BoxDecoration(
+                                    color: ZubiaColors.surfaceCard,
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(
+                                      color: Colors.white.withValues(
+                                        alpha: 0.06,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Text(
+                                            '${state.getFlagEmoji(p.fromLanguage)} ${p.fromLanguage.toUpperCase()}',
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 12,
+                                              color: ZubiaColors.textSecondary,
+                                            ),
+                                          ),
+                                          const Padding(
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 6,
+                                            ),
+                                            child: Icon(
+                                              Icons.arrow_forward,
+                                              size: 14,
+                                              color: ZubiaColors.textMuted,
+                                            ),
+                                          ),
+                                          Text(
+                                            '${state.getFlagEmoji(p.toLanguage)} ${p.toLanguage.toUpperCase()}',
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 12,
+                                              color: ZubiaColors.textSecondary,
+                                            ),
+                                          ),
+                                          const Spacer(),
+                                          Text(
+                                            _createdLabel(p.createdAt),
+                                            style: const TextStyle(
+                                              color: ZubiaColors.textMuted,
+                                              fontSize: 11,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        '"${p.originalText}"',
+                                        style: const TextStyle(
+                                          height: 1.35,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        '"${p.translatedText}"',
+                                        style: TextStyle(
+                                          height: 1.35,
+                                          color: ZubiaColors.magenta.withValues(
+                                            alpha: 0.85,
+                                          ),
+                                          fontStyle: FontStyle.italic,
+                                        ),
+                                      ),
+                                      Align(
+                                        alignment: Alignment.centerRight,
+                                        child: IconButton(
+                                          onPressed: () =>
+                                              _removePhrase(p, atIndex: index),
+                                          icon: const Icon(
+                                            Icons.delete_outline,
+                                            color: ZubiaColors.textMuted,
+                                          ),
+                                          tooltip: 'Remove saved phrase',
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            );
+                          }),
+                        ],
+                      ),
+              ),
             ),
             _BottomNav(),
           ],
