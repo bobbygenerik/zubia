@@ -21,3 +21,6 @@
 ## 2024-05-28 - Search Input Keyboard Optimization
 **Learning:** Generic text inputs on mobile devices often trigger autocorrect and suggest completely irrelevant terms when the user is searching for specific identifiers like usernames. This causes frustration when the OS "fixes" a username search. Furthermore, the generic "Return" or "Done" keyboard action doesn't communicate the intent of the input.
 **Action:** Always set `autocorrect: false`, `enableSuggestions: false`, and `textInputAction: TextInputAction.search` for precise identifier searches (like usernames) in Flutter to disable OS interference and provide the correct visual cue on the software keyboard.
+## 2024-05-29 - Error SnackBar Recovery Actions
+**Learning:** Generic text error SnackBars (like "Failed to create chat") leave the user stuck. They must wait for the SnackBar to dismiss, then manually re-initiate their action (e.g., tap a button again). By adding a `SnackBarAction` with a label like "RETRY", we transform a dead-end error into a quick recovery path, significantly reducing frustration for transient failures.
+**Action:** When displaying an error `SnackBar` for an async operation that can be safely retried, always include a `SnackBarAction` that allows the user to immediately re-trigger the operation directly from the SnackBar.
