@@ -21,3 +21,6 @@
 ## 2024-05-28 - Search Input Keyboard Optimization
 **Learning:** Generic text inputs on mobile devices often trigger autocorrect and suggest completely irrelevant terms when the user is searching for specific identifiers like usernames. This causes frustration when the OS "fixes" a username search. Furthermore, the generic "Return" or "Done" keyboard action doesn't communicate the intent of the input.
 **Action:** Always set `autocorrect: false`, `enableSuggestions: false`, and `textInputAction: TextInputAction.search` for precise identifier searches (like usernames) in Flutter to disable OS interference and provide the correct visual cue on the software keyboard.
+## 2024-05-29 - Actionable Error Recovery UX
+**Learning:** Snackbars used to report transient errors (like network failures) with just text leave the user frustrated because they have to manually figure out how to retry the action. This breaks the flow of interaction.
+**Action:** When using a `SnackBar` to show a transient failure for an operation, always add a `SnackBarAction` (e.g., "RETRY") that re-triggers the original operation, enabling a one-tap recovery path without requiring the user to re-navigate.
