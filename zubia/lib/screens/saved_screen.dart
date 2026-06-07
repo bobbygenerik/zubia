@@ -144,7 +144,9 @@ class _SavedScreenState extends State<SavedScreen> {
                   const Spacer(),
                   IconButton(
                     icon: const Icon(Icons.delete_sweep_outlined, size: 22),
-                    tooltip: 'Clear all saved phrases',
+                    tooltip: items.isEmpty
+                        ? 'No saved phrases to clear'
+                        : 'Clear all saved phrases',
                     onPressed: items.isEmpty ? null : _confirmClearAll,
                   ),
                 ],
