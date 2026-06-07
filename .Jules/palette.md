@@ -21,3 +21,6 @@
 ## 2024-05-28 - Search Input Keyboard Optimization
 **Learning:** Generic text inputs on mobile devices often trigger autocorrect and suggest completely irrelevant terms when the user is searching for specific identifiers like usernames. This causes frustration when the OS "fixes" a username search. Furthermore, the generic "Return" or "Done" keyboard action doesn't communicate the intent of the input.
 **Action:** Always set `autocorrect: false`, `enableSuggestions: false`, and `textInputAction: TextInputAction.search` for precise identifier searches (like usernames) in Flutter to disable OS interference and provide the correct visual cue on the software keyboard.
+## $(date +%Y-%m-%d) - Contextual Tooltips for Disabled States
+**Learning:** In Flutter, the built-in `IconButton` `tooltip` property renders its text even when `onPressed` is null (disabled). When a button is disabled, the standard action tooltip (e.g., "Clear all") becomes confusing. We can provide immediate context by dynamically changing the tooltip text based on the disabled condition (e.g., "No saved phrases to clear").
+**Action:** Always verify if a disabled icon button has a generic tooltip. If so, update it to conditionally explain *why* the button is disabled to improve cognitive accessibility and prevent user frustration.
