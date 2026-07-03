@@ -21,3 +21,6 @@
 ## 2024-05-28 - Search Input Keyboard Optimization
 **Learning:** Generic text inputs on mobile devices often trigger autocorrect and suggest completely irrelevant terms when the user is searching for specific identifiers like usernames. This causes frustration when the OS "fixes" a username search. Furthermore, the generic "Return" or "Done" keyboard action doesn't communicate the intent of the input.
 **Action:** Always set `autocorrect: false`, `enableSuggestions: false`, and `textInputAction: TextInputAction.search` for precise identifier searches (like usernames) in Flutter to disable OS interference and provide the correct visual cue on the software keyboard.
+## 2026-07-03 - Actionable Error Recovery
+**Learning:** In the Zubia app, transient async operations (like network failures when creating chats) that show error messages can leave users feeling stuck if they have to manually repeat the entire action.
+**Action:** Always include an actionable `SnackBarAction` (e.g., 'RETRY') in error `SnackBar`s for transient operations to provide a quick, intuitive recovery path.
