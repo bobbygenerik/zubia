@@ -21,3 +21,6 @@
 ## 2024-05-28 - Search Input Keyboard Optimization
 **Learning:** Generic text inputs on mobile devices often trigger autocorrect and suggest completely irrelevant terms when the user is searching for specific identifiers like usernames. This causes frustration when the OS "fixes" a username search. Furthermore, the generic "Return" or "Done" keyboard action doesn't communicate the intent of the input.
 **Action:** Always set `autocorrect: false`, `enableSuggestions: false`, and `textInputAction: TextInputAction.search` for precise identifier searches (like usernames) in Flutter to disable OS interference and provide the correct visual cue on the software keyboard.
+## 2024-05-24 - ValueListenableBuilder for TextField
+**Learning:** To dynamically disable a form submission button based on the text input of a `TextEditingController` in Flutter, wrap the button in a `ValueListenableBuilder<TextEditingValue>` (listening to the controller) rather than relying on `setState()` from the `TextField`'s `onChanged` callback, avoiding unnecessary widget tree rebuilds and state-related bugs.
+**Action:** Use ValueListenableBuilder for forms tied to TextEditingControllers instead of local setState.
