@@ -60,9 +60,19 @@ class _NewChatScreenState extends State<NewChatScreen> {
       context.go('/chat');
     } else if (mounted) {
       setState(() => _isStarting = false);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Failed to create chat')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('Failed to create chat'),
+          action: SnackBarAction(
+            label: 'RETRY',
+            onPressed: () {
+              // Dismiss current snackbar before starting a new one
+              ScaffoldMessenger.of(context).hideCurrentSnackBar();
+              _startThread(otherUserId, otherUserName);
+            },
+          ),
+        ),
+      );
     }
   }
 
