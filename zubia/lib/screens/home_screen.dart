@@ -112,6 +112,8 @@ class _HomeScreenState extends State<HomeScreen> {
             controller: _nameController,
             onChanged: (_) => setState(() {}),
             autofocus: true,
+            autocorrect: false,
+            enableSuggestions: false,
             maxLength: 50,
             textCapitalization: TextCapitalization.words,
             textInputAction: TextInputAction.next,
